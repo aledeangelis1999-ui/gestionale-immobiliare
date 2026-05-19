@@ -1,0 +1,9 @@
+.env
+
+GestAgimm/target/
+GestAgimm/.idea/
+GestAgimm/*.iml
+
+api_workspace/__pycache__/
+api_workspace/*.pyc
+api_workspace/venv/

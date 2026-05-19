@@ -1,0 +1,47 @@
+#Services
+services:
+  app:
+    build: ./GestAgimm
+    depends_on:
+      db:
+        condition: service_healthy
+    image: gestagimm
+    ports:
+      - "8080:8080"
+
+
+  docs_api:
+    build:
+      context: ./api_workspace
+    image: api_docs
+    ports:
+      - "8000:8000"
+  
+  db:
+    image: mysql:latest
+    environment:
+      MYSQL_ROOT_PASSWORD: root12345678910
+      MYSQL_DATABASE: dbagimm
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot12345678910"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+  dbviewer:
+    image: phpmyadmin
+    environment:
+      PMA_HOST: db
+    ports: 
+      - 8081:80
+#Volumes
+volumes:
+    mysql_data: 
+
+#networks
+
+
